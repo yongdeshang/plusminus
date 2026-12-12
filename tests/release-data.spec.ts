@@ -47,8 +47,10 @@ test('财富等级、主题、取消和窄屏操作栏', async ({page},info) => 
   await page.getByLabel('起算日期').fill('2026-12-05')
   const save = page.getByRole('button',{name:'保存',exact:true})
   await save.click()
-  await page.reload()
   const adjust = page.getByRole('button',{name:'调整目标'})
+  // Wait for the asynchronous save before testing persistence across reload.
+  await expect(adjust).toBeVisible()
+  await page.reload()
   await adjust.click()
   await amount.fill('123.45')
   await page.getByRole('button',{name:'取消'}).click()
