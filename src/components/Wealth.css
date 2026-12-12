@@ -1,0 +1,65 @@
+.wealth>header>div,.wealth>header button {display:inline-flex;align-items:center;gap:6px}
+.wealth>header button[aria-label] {width:40px;justify-content:center}
+.wealth>header svg {width:16px;height:16px}
+.wealth>p {margin-block:auto;text-align:center;padding-block:var(--space-4);font-size:var(--type-body);color:var(--muted)}
+.wealth-main {width:min(100%,clamp(12.5rem,26dvh,16rem));margin:auto;display:grid;align-content:center;flex:1}
+.wealth-gauge {display:grid;place-items:end center}
+.wealth-gauge svg,.wealth-reading {grid-area:1/1}
+.wealth-gauge svg {width:100%;display:block;fill:none;stroke:var(--line);stroke-width:9;stroke-linecap:round}
+.wealth-reading {max-width:78%;text-align:center;color:var(--ink);padding-bottom:4%;line-height:1.2;overflow-wrap:anywhere}
+.wealth-reading strong {font-size:1.625rem;font-weight:600}
+.wealth-reading small {display:block}
+.wealth-ends {display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.75rem;overflow-wrap:anywhere}
+.wealth-fill {stroke:var(--wealth-readable,var(--wealth-accent));transition:stroke-dashoffset .32s ease}
+.wealth-detail>div:first-child b {color:var(--wealth-readable,var(--wealth-accent))}
+[data-theme=dark] .wealth {--wealth-readable:color-mix(in srgb,var(--wealth-accent),var(--ink) 40%)}
+.wealth-stages {list-style:none;display:flex;justify-content:space-between;margin:0;padding-left:0;font-size:.75rem;color:var(--muted);text-align:center}
+.wealth-stages li:before {content:'';display:block;background:var(--line);width:6px;height:6px;border-radius:50%;margin:2px auto 6px}
+.wealth-stages li[data-reached=true]:before {background:var(--muted)}
+.wealth-stages li[aria-current] {color:var(--wealth-readable,var(--wealth-accent));font-weight:600}
+.wealth-stages li[aria-current]:before {background:currentColor;outline:2px solid currentColor}
+.dialog[open]:has(> .wealth-form) {
+  display:flex;flex-direction:column;width:min(480px,calc(100% - 16px));
+  padding:16px clamp(10px,4vw,22px);
+  max-height:min(var(--dialog-visible-height,100dvh),calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+  overflow:visible;
+}
+.dialog:has(.wealth-form) .dialog-heading {margin-bottom:2px}
+.wealth-form {display:flex;flex-direction:column;min-height:0;font-size:14px}
+.goal-body {overflow-y:auto;overscroll-behavior:contain;scroll-padding:8px;padding:4px;margin:0 -4px}
+.wealth-form p {font-size:13px;color:var(--muted);line-height:1.5}
+.wealth-presets {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.wealth-form .wealth-presets button {
+  display:grid;align-content:center;gap:3px;padding:4px 0;min-height:60px;
+  border:1px solid var(--line);border-radius:9px;background-color:var(--surface)
+}
+.wealth-presets strong {font-size:16px;font-weight:600}
+.wealth-presets span {font-size:12px;color:var(--muted)}
+.wealth-form .wealth-presets button[aria-pressed=true],.wealth-buttons .btn-primary {
+  background:var(--goal-color);border-color:var(--goal-color);color:var(--goal-ink)
+}
+.wealth-presets [aria-pressed=true] span {color:inherit;opacity:.92}
+.goal-target,.wealth-form legend {font-weight:550}
+.goal-target .field {width:100%;margin-top:6px;font-size:16px;min-height:46px;font-weight:400}
+.wealth-form fieldset {min-width:0;border:0;margin:16px 0 4px;padding:0}
+.wealth-form legend {padding:0;margin-bottom:4px}
+.wealth-form fieldset label {display:flex;align-items:center;gap:4px;min-height:44px}
+.wealth-form fieldset label+label {border-top:1px solid var(--line)}
+.wealth-form fieldset input {min-width:0;flex:1;text-align:right;background:transparent;border:0;padding:8px 0;font-size:16px}
+.wealth-form input[type=date]::-webkit-datetime-edit {text-align:right}
+.goal-earliest,.goal-disable {padding:0;color:var(--muted);font-size:13px;min-height:44px}
+.goal-earliest {display:block;margin-left:auto;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.wealth-buttons {
+  flex:none;display:flex;justify-content:flex-end;align-items:center;gap:8px;
+  border-top:1px solid var(--line);margin-top:12px;padding-top:12px
+}
+.goal-disable {margin-right:auto}
+@media(max-width:420px){
+  .wealth-form .wealth-presets button {min-height:54px}
+  .wealth-presets {gap:4px}
+  .wealth-presets strong {font-size:clamp(12px,3.95vw,15px)}
+  .wealth-presets span {font-size:11px}
+  .wealth-buttons .btn {padding-inline:14px}
+}
+
+@media(prefers-reduced-motion:reduce){.wealth-fill{transition:none}}

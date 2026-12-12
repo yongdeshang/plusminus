@@ -1,0 +1,47 @@
+.entries-page {
+  max-width: 48rem;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.entries-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: calc(var(--space-2) + env(safe-area-inset-top)) var(--space-2);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.entries-header .pm-settings { flex: none; width: auto; padding: 0; margin: 0; }
+.entries-header .pm-set-header { margin: 0; gap: var(--space-2); white-space: nowrap; }
+.entries-header .cash-picker { min-width: 0; }
+.entries-count { margin-block: var(--space-4); font-size: var(--type-meta); color: var(--muted); }
+.entries-day + .entries-day { margin-top: var(--space-6); }
+.entries-day h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-meta);
+  font-weight: 600;
+}
+.entries-day .recent-list {
+  border-block: 1px solid var(--line);
+}
+.entries-day .recent-list button { min-height: 52px; }
+.entries-day .recent-list button + button { border-top: 1px solid var(--line); }
+.entries-day button:hover { background: var(--soft); }
+.entries-day .entry-arrow, .entries-day .recent-money { flex: none; }
+.entries-day .recent-money[data-direction="income"] { color: var(--income); }
+.entries-day .recent-money[data-direction="expense"] { color: var(--expense); }
+.entries-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-8);
+  color: var(--muted);
+  font-size: var(--type-body);
+}
+@media (min-width: 769px) {
+  .entries-header { top: calc(60px + env(safe-area-inset-top)); padding-top: var(--space-2); }
+}

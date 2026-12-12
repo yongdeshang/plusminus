@@ -1,0 +1,46 @@
+.cash-analysis header,.cash-picker {display:flex;align-items:center;gap:6px}
+.cash-analysis h2 {font-size:17px;white-space:nowrap}
+.cash-picker {position:relative;max-width:54%;height:44px;color:var(--muted);font-size:13px}
+.cash-picker span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cash-picker svg {flex:none}
+.cash-picker select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.cash-picker:focus-within {outline:2px solid var(--ink);outline-offset:2px}
+
+.cash-analysis small {color:var(--muted)}
+.project-matrix {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:0 24px;align-content:start}
+.balance-card {
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:start;
+  gap:12px;padding:18px 0;line-height:1.25;min-width:0;
+  border-top:1px solid var(--line);color:var(--ink);text-decoration:none;
+}
+.balance-card:hover {background:var(--soft)}
+.balance-title {display:flex;align-items:center;gap:6px}
+.balance-title b {flex:1;min-width:0;overflow-wrap:anywhere;font-size:1rem;font-weight:550}
+.balance-title>svg {color:var(--muted)}
+.balance-net {display:grid}
+.balance-net strong {font-size:1.5rem;overflow-wrap:anywhere;font-weight:600}
+.balance-track {position:relative;background:var(--line);height:6px;border-radius:3px}
+.balance-track::after {content:'';position:absolute;left:calc(50% - 1px);top:-3px;bottom:-3px;width:2px;background:var(--ink);outline:1px solid var(--surface);z-index:1}
+.balance-track i {position:absolute;height:100%;border-radius:2px}
+.balance-out {right:50%;background:var(--muted)}
+.balance-in {left:50%;background:var(--balance-accent)}
+[data-theme=dark] .balance-in {background:color-mix(in srgb,var(--balance-accent),var(--ink) 25%)}
+.balance-values {display:flex;justify-content:space-between;gap:4px;font-size:.875rem;font-weight:500}
+.balance-values span {min-width:0;overflow-wrap:anywhere}
+.balance-values span:last-child {text-align:right}
+.balance-values small {display:block}
+.balance-card[data-empty=true] :is(.balance-net,.balance-values) {color:var(--muted)}
+.project-matrix {margin-top:10px}
+.balance-card:only-child {max-width:26rem}
+.balance-card:focus-visible {outline-offset:1px}
+@container ledger-layout (min-width:49rem) {
+  .project-matrix {margin-top:4px;row-gap:16px}
+  .balance-card {
+    border-top:0;
+    gap:clamp(8px,1.2dvh,12px);
+    padding-block:6px;
+  }
+  .balance-values {font-size:.9375rem}
+}
+@media(max-width:768px){
+  .project-matrix {grid-template-columns:minmax(0,1fr)}
+  .balance-card:only-child {max-width:none}
+}
