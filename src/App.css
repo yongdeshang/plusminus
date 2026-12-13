@@ -101,21 +101,27 @@
 @media (max-width: 768px) {
   html {
     --mobile-bar: 48px;
+    --shell-height: 100vh;
     --mobile-nav: calc(59px + var(--safe-bottom));
     --mobile-width: min(540px, calc(100% - 2 * var(--gutter)));
     --card-inset: var(--space-4);
     --module-gap: var(--space-4);
   }
+  @supports (height: 100dvh) {
+    html { --shell-height: 100dvh; }
+  }
   .app-shell {
-    position: relative; min-height: 0; height: 100vh; height: 100dvh;
-    height: var(--visual-height, 100dvh); padding-bottom: var(--mobile-nav);
+    --app-height: var(--visual-height, var(--shell-height));
+    position: relative; min-height: 0; height: var(--app-height); padding-bottom: var(--mobile-nav);
   }
   .page-scroll {
     display: block; flex: 1; min-height: 0; overflow: auto;
     scroll-padding-block: var(--space-3); scrollbar-width: none;
   }
   .app-shell .content-width, .app-shell .page-scroll > .inner-page:has(> .ledger-page) { width: var(--mobile-width); }
-  .masthead { flex: none; padding-top: var(--safe-top); background: var(--surface); }
+  /* Give WebKit an opaque top edge to sample in standalone mode.
+     Only .page-scroll scrolls; the header stays in the flex layout. */
+  .masthead { position: sticky; top: 0; flex: none; padding-top: var(--safe-top); background: var(--surface); }
   .masthead-inner { min-height: var(--mobile-bar); display: flex; justify-content: space-between; }
   .app-shell:not([data-page="home"], [data-page="ledger"]) { padding-bottom: var(--safe-bottom); }
   .app-shell:not([data-page="home"], [data-page="ledger"]) .masthead-inner > * { display: none; }
@@ -176,7 +182,8 @@
   .recent-empty { min-height: 44px; flex-direction: row; gap: 9px; justify-content: flex-start; }
   .recent-empty span, .recent-empty small { margin: 0; }
   .main-nav {
-    position: absolute; bottom: 0; inset-inline: 0; z-index: 5;
+    /* Sticky masthead is now the containing block, starting at the shell's top. */
+    position: absolute; top: calc(var(--app-height) - var(--mobile-nav)); inset-inline: 0;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0;
     background: var(--surface); border-top: 1px solid var(--line);
     padding: 4px 0 calc(4px + var(--safe-bottom));
