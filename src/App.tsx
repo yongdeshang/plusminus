@@ -39,6 +39,7 @@ export default function App() {
   const [data, setData] = useState<LedgerData | null>(null)
   const [failure, setFailure] = useState(false)
   const [toast, setToast] = useState<{ text: string; entry?: Entry } | null>(null)
+  const scrollArea = useRef<HTMLDivElement>(null)
   const undoing = useRef(false)
   const brand = data?.appearance?.brand ?? defaultBrand
   useEffect(() => {
@@ -62,11 +63,25 @@ export default function App() {
     return () => { active = false; unsubscribe() }
   }, [])
   useEffect(() => {
+    const viewport = window.visualViewport
+    const resize = () => {
+      if (!viewport || viewport.scale !== 1) return
+      document.documentElement.style.setProperty('--visual-height', viewport.height + 'px')
+      const field = document.activeElement
+      if (field?.matches('input, textarea') && !field.closest('dialog')) {
+        requestAnimationFrame(() => field.scrollIntoView({block:'nearest'}))
+      }
+    }
+    resize()
+    viewport?.addEventListener('resize', resize)
+    return () => viewport?.removeEventListener('resize', resize)
+  }, [])
+  useEffect(() => {
     const sync = () => {
       const next = readPage()
       setPage(next)
       const top = next === 'ledger' ? history.state?.ledgerScroll ?? 0 : 0
-      requestAnimationFrame(() => window.scrollTo(0, top))
+      requestAnimationFrame(() => { scrollArea.current?.scrollTo(0, top); window.scrollTo(0, top) })
     }
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
@@ -81,8 +96,10 @@ export default function App() {
     const hash = next === 'home' ? '#home' : '#' + next
     if (location.hash !== hash) {
       if (next === 'entries') history.pushState({ fromQuickEntry: true }, '', hash)
+      else if (next === 'settings') history.pushState({ fromPage: page }, '', hash)
       else location.hash = hash
     }
+    scrollArea.current?.scrollTo(0, 0)
     window.scrollTo(0, 0)
   }
   function returnFromEntries() {
@@ -107,9 +124,9 @@ export default function App() {
     setToast({text: '已记' + (entry.amountCents > 0 ? '收入' : '支出') + ' ¥' + formatAmount(Math.abs(entry.amountCents)), entry})
   }
   return (
-    <div className="app-shell" data-page={page} style={page === 'home' ? {
-      '--entry-accent': brandColors[brand].base, '--entry-ink': brandColors[brand].ink,
-    } as CSSProperties : undefined}>
+    <div className="app-shell" data-page={page} style={{
+      '--brand': brandColors[brand].base, '--brand-ink': brandColors[brand].ink,
+    } as CSSProperties}>
       <header className="masthead"><div className="masthead-inner content-width">
         <button className="brand-home" onClick={() => navigate('home')} aria-label="加减首页"><BrandMark color={brand} /><span className="brand-cn">加减</span><span className="brand-en">PlusMinus</span></button>
         <nav className="main-nav" aria-label="主导航">
@@ -118,6 +135,7 @@ export default function App() {
         </nav>
         <div className="header-tools"><span className="local-indicator"><i />本地存储</span><span className="header-rule" /><button className="icon-btn settings-toggle" title="设置" aria-label="设置" aria-current={page === 'settings' ? 'page' : undefined} onClick={() => navigate('settings')}><SettingsIcon size={19} /></button></div>
       </div></header>
+      <div className="page-scroll" ref={scrollArea}>
       {data && <BackupReminder data={data} />}
       {failure ? <main className="load-state"><HardDrive /><h1>暂时无法读取本地账本</h1><p>请检查浏览器是否允许此网站使用本地存储。</p><button className="btn" onClick={() => location.reload()}>重新加载</button></main>
         : !data ? <main className="load-state" role="status">正在打开账本…</main>
@@ -133,7 +151,8 @@ export default function App() {
           </Activity>
           {page === 'entries' && <Entries data={data} onBack={returnFromEntries} notify={text => setToast({text})} />}
         </>
-        : <div className="inner-page content-width"><Settings key={page} initialPage={page === 'projects' ? 'projects' : 'main'} data={data} onBack={() => navigate('home')} /></div>}
+        : <div className="inner-page content-width"><Settings key={page} initialPage={page === 'projects' ? 'projects' : 'main'} data={data} onBack={() => history.state?.fromPage ? history.back() : navigate('home')} /></div>}
+      </div>
       <UpdateNotice />
       {toast && <div className="toast" role="status"><Check size={17} /><span>{toast.text}</span>{toast.entry && <button onClick={() => void undo(toast.entry!)}>撤销</button>}
         <button className="toast-close" aria-label="关闭提示" onClick={() => setToast(null)}><X size={15} /></button></div>}

@@ -1,3 +1,4 @@
+import { appVersion } from '../src/version'
 import { expect, test, type Page } from '@playwright/test'
 import type { Backup } from '../src/types'
 import { readFile } from 'node:fs/promises'
@@ -141,7 +142,7 @@ test('财富目标设置、隐私、迁移、离线及响应式', async ({page, 
     expect(sizes[0]).toBeGreaterThan(sizes[1])
     await page.screenshot({path:info.outputPath('ledger-'+width+'.png'),fullPage:width>650})
     if(width<=650){
-      await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight))
+      await page.locator('.page-scroll').evaluate(el=>el.scrollTop=el.scrollHeight)
       await page.screenshot({path:info.outputPath('ledger-'+width+'-analysis.png')})
     }
   }
@@ -342,7 +343,7 @@ test('备份时间、关闭提醒、恢复文件跨来源迁移和空项目删�
   const download = await downloadEvent
   expect(download.suggestedFilename()).toMatch(/^PlusMinus-Backup-\d{4}-\d{2}-\d{2}-\d{6}\.json$/)
   const file = JSON.parse(await readFile((await download.path())!,'utf8')) as Backup
-  expect(file.appVersion).toBe('1.0.0')
+  expect(file.appVersion).toBe(appVersion)
   await expect(page.getByText('尚无本机下载记录')).toHaveCount(0)
   const second = await browser.newContext({baseURL:baseURL!.replace('127.0.0.1','localhost')})
   try {

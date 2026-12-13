@@ -73,7 +73,7 @@ export default function CashAnalysis({entries,data,period,custom,today,children}
         return <a className="balance-card" key={row.id} href={'#entries?' + params} onClick={event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
             event.preventDefault()
-            history.replaceState({...history.state, ledgerScroll:window.scrollY}, '')
+            history.replaceState({...history.state, ledgerScroll: event.currentTarget.closest('.page-scroll')?.scrollTop || window.scrollY}, '')
             history.pushState({fromLedger:true}, '', event.currentTarget.href)
             window.dispatchEvent(new HashChangeEvent('hashchange'))
           }} data-empty={!row.income && !row.expense}>

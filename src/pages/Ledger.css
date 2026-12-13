@@ -1,4 +1,4 @@
-.app-shell > .inner-page:has(> .ledger-page) {
+.page-scroll > .inner-page:has(> .ledger-page) {
   width:min(72rem,calc(100% - 48px));
   container:ledger-layout / inline-size;
 }
@@ -46,7 +46,7 @@
 .ledger-subtotals dt {gap:4px}
 .summary-net {border-top:1px solid var(--line);padding-top:12px}
 @media(min-width:769px){
-  .app-shell>.inner-page:has(>.ledger-page) {
+  .page-scroll>.inner-page:has(>.ledger-page) {
     padding-block:clamp(10px,calc(6dvh - 30px),24px) 20px;
   }
 }
@@ -67,7 +67,7 @@
   .ledger-subtotals dd,.summary-net strong {font-size:1.125rem}
 }
 @media(max-width:768px){
-  .app-shell>.inner-page:has(>.ledger-page) {width:calc(100% - 28px)}
+  .ledger-page-header {display:none}
 }
 @container ledger-layout (width < 49rem) {
   .ledger-page>section {padding:12px 16px 18px}

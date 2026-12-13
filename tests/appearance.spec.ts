@@ -115,7 +115,7 @@ test('十种项目预设、图标自定义、个性化与旧账本兼容', async
   for (const width of [1366, 390, 320]) {
     await page.setViewportSize({ width, height: 768 })
     await rows.last().scrollIntoViewIfNeeded()
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(100)
+    expect(await page.evaluate(() => document.querySelector('.page-scroll')!.scrollTop || window.scrollY)).toBeGreaterThan(100)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     await expect(history.getByRole('heading', { name: '全部流水', level: 1 })).toBeInViewport()
     for (const control of [history.getByRole('button', { name: '返回' }), history.getByRole('combobox')]) {

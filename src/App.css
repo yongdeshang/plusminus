@@ -1,3 +1,5 @@
+.page-scroll { display: contents; }
+.pm-set-back span { display: none; }
 .app-shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .content-width { width: min(944px, calc(100% - 64px)); margin-inline: auto; }
 .masthead { background: var(--surface); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
@@ -31,13 +33,13 @@
 .project-options { display: flex; flex-wrap: wrap; gap: 7px; padding: 3px; margin: -3px; }
 .project-options button { border-radius: 7px; border: 1px solid var(--line); background: var(--surface); display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; min-height: 40px; max-width: 100%; font-size: 15px; }
 .project-options button span { overflow-wrap: anywhere; }
-.project-options button[aria-pressed="true"] { border-color: var(--entry-accent); background: var(--entry-accent); color: var(--entry-ink); }
+.project-options button[aria-pressed="true"] { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
 .recent-section { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 12px; }
 .recent-empty { min-height: 72px; color: var(--faint); display: flex; align-items: center; justify-content: center; flex-direction: column; }
 .recent-empty span { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .recent-empty small { font-size: 11px; margin-top: 3px; }
 .recent-list button { display: flex; align-items: center; gap: 10px; padding: 9px 0; width: 100%; text-align: left; }
-.entry-arrow { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 7px; background: var(--soft); }
+.entry-arrow { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 7px; background: var(--soft); }
 .recent-name { min-width: 0; flex: 1; }
 .recent-name strong, .recent-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 .recent-name strong { font-size: 13px; font-weight: 550; }
@@ -63,7 +65,7 @@
 .operation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .operation-grid button { height: 45px; display: inline-flex; justify-content: center; gap: 9px; align-items: center; border-radius: 7px; font-size: 16px; font-weight: 600; }
 .expense { background: var(--surface); border: 1.4px solid var(--ink); }
-.income { background: var(--entry-accent); border: 1.4px solid var(--entry-accent); color: var(--entry-ink); }
+.income { background: var(--brand); border: 1.4px solid var(--brand); color: var(--brand-ink); }
 .operation-grid button:disabled { opacity: .82; }
 .income:hover:not(:disabled) { filter: brightness(.95); }
 .operation-grid button:active:not(:disabled) { transform: scale(.982); }
@@ -97,9 +99,44 @@
   .workspace-grid { gap: 20px; grid-template-columns: minmax(0, .93fr) minmax(0, 1.35fr); }
 }
 @media (max-width: 768px) {
-  .content-width { width: min(520px, calc(100% - 36px)); }
-  .app-shell { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
-  .masthead-inner { min-height: 58px; display: flex; justify-content: space-between; }
+  html {
+    --mobile-bar: 48px;
+    --mobile-nav: calc(59px + var(--safe-bottom));
+    --mobile-width: min(540px, calc(100% - 2 * var(--gutter)));
+    --card-inset: var(--space-4);
+    --module-gap: var(--space-4);
+  }
+  .app-shell {
+    position: relative; min-height: 0; height: 100vh; height: 100dvh;
+    height: var(--visual-height, 100dvh); padding-bottom: var(--mobile-nav);
+  }
+  .page-scroll {
+    display: block; flex: 1; min-height: 0; overflow: auto;
+    scroll-padding-block: var(--space-3); scrollbar-width: none;
+  }
+  .app-shell .content-width, .app-shell .page-scroll > .inner-page:has(> .ledger-page) { width: var(--mobile-width); }
+  .masthead { flex: none; padding-top: var(--safe-top); background: var(--surface); }
+  .masthead-inner { min-height: var(--mobile-bar); display: flex; justify-content: space-between; }
+  .app-shell:not([data-page="home"], [data-page="ledger"]) { padding-bottom: var(--safe-bottom); }
+  .app-shell:not([data-page="home"], [data-page="ledger"]) .masthead-inner > * { display: none; }
+  .app-shell .pm-settings { padding-inline: 0; padding-top: 0; }
+  .app-shell .pm-settings .pm-set-header, .app-shell .entries-header {
+    position: absolute; top: var(--safe-top); inset-inline: 0; z-index: 2;
+    width: var(--mobile-width); height: var(--mobile-bar); margin: 0 auto;
+    padding: 0; border: 0; background: var(--surface);
+  }
+  .app-shell .entries-header .pm-set-header { top: 0; width: 100%; z-index: auto; }
+  .app-shell .entries-header .cash-picker { margin-left: auto; max-width: calc(50% - 46px); min-height: var(--touch); }
+  .app-shell .pm-set-header h1 {
+    position: absolute; inset-inline: 0; text-align: center; pointer-events: none;
+    font-size: var(--type-bar); font-weight: var(--weight-title);
+  }
+  .app-shell .pm-set-back {
+    display: flex; align-items: center; gap: var(--space-1); width: auto;
+    min-width: var(--touch); border: 0; font-size: var(--type-menu);
+  }
+  .pm-set-back span { display: inline; }
+  .app-shell .main-nav button:active:not(:disabled), .masthead button:active:not(:disabled) { transform: none; }
   .brand-home { gap: 8px; }
   .brand-mark { width: 31px; height: 31px; }
   .brand-cn { font-size: 21px; }
@@ -138,14 +175,23 @@
   .recent-section { order: 3; padding-top: 8px; margin-top: 2px; }
   .recent-empty { min-height: 44px; flex-direction: row; gap: 9px; justify-content: flex-start; }
   .recent-empty span, .recent-empty small { margin: 0; }
-  .main-nav { position: fixed; bottom: 0; inset-inline: 0; z-index: 5; gap: 6px; background: var(--surface); border-top: 1px solid var(--line); padding: 6px env(safe-area-inset-right) calc(6px + env(safe-area-inset-bottom)) env(safe-area-inset-left); }
-  .main-nav button { min-height: 44px; min-width: min(36vw, 160px); font-size: 14px; }
+  .main-nav {
+    position: absolute; bottom: 0; inset-inline: 0; z-index: 5;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0;
+    background: var(--surface); border-top: 1px solid var(--line);
+    padding: 4px 0 calc(4px + var(--safe-bottom));
+  }
+  .main-nav button, .main-nav button[aria-current="page"] {
+    flex-direction: column; gap: 2px; min-width: 0; min-height: 50px;
+    font-size: 12px; font-weight: 600;
+  }
+  .main-nav button:not([aria-current]) { background: transparent; }
   .main-nav button svg { width: 18px; height: 18px; }
   .inner-page { padding-block: 16px; }
   .field { font-size: 16px; }
 }
 @media (max-width: 768px) and (max-height: 720px) {
-  .masthead-inner { min-height: 49px; }
+  html { --module-gap: var(--space-3); }
   .home { padding-top: 11px; }
   .page-intro { margin-bottom: 5px; }
   .workspace-grid { gap: 9px; }
@@ -155,7 +201,7 @@
   .calc-keys { padding: 10px; }
 }
 @media (max-width: 360px) {
-  .content-width { width: calc(100% - 24px); }
+  html { --card-inset: 12px; }
   .local-indicator { display: none; }
   .recent-empty small { display: none; }
 }
@@ -174,13 +220,13 @@
   .dialog .icon-btn, .wealth>header button[aria-label] { min-width: 44px; min-height: 44px; }
   .wealth-presets button, .theme-choices button, .ledger-direction button { min-height: 44px; }
   .settings-groups .pm-set-meta { max-width: min(42vw, 12rem); min-width: 0; }
-  html { scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
 }
 .project-actions { display: flex; align-items: center; gap: 12px; }
 .project-actions a { text-decoration: none; }
 
-.inner-page:has(.ledger-page) {width:min(59rem,calc(100% - 48px))}
-@media(max-width:768px){.inner-page:has(.ledger-page){width:calc(100% - 32px)}}
+
+
 
 .home {font-variant-numeric:tabular-nums}
 .page-intro h1 {font-size:26px;font-weight:600;letter-spacing:-.035em}
@@ -217,7 +263,16 @@
   .home .keyboard-hint {margin-top:12px}
 }
 @media(max-width:768px){
-  .home .side-heading h2 {font-size:16px}
+  .home .workspace-grid, .app-shell .ledger-page { gap: var(--module-gap); }
+  .home .calculator, .app-shell .ledger-page > section {
+    border: 1px solid var(--line); border-radius: var(--radius-panel);
+  }
+  .home .calculator :is(.calc-screen, .calc-keys), .app-shell .ledger-page > section {
+    padding-inline: var(--card-inset);
+  }
+  .home .side-heading h2, .home .calc-label h2, .app-shell .ledger-page section > header h2 {
+    font-size: var(--type-bar); font-weight: var(--weight-title);
+  }
   .home .project-options button {font-size:14px}
   .home .text-action {min-height:44px}
   .home .project-actions {gap:6px}

@@ -14,12 +14,12 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.pm-settings button:disabled { opacity: .4; cursor: default; }
+.pm-settings button:disabled { color: var(--disabled); cursor: default; }
 .pm-settings button:focus-visible, .pm-settings input:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-.pm-settings svg { flex: none; width: 20px; height: 20px; stroke-width: 1.65; }
+.pm-settings svg { flex: none; width: var(--icon); height: var(--icon); stroke-width: 1.65; }
 .pm-set-header {
   display: flex;
   align-items: center;
@@ -238,9 +238,9 @@
 
 .pm-settings:has(.settings-groups) {width:min(100%,48rem);padding:0}
 .pm-settings:has(.settings-groups) .pm-set-header {margin-bottom:12px}
-.settings-groups {display:grid;gap:clamp(12px,2vh,20px)}
+.settings-groups {display:grid;gap:var(--module-gap,clamp(12px,2vh,20px))}
 .settings-groups .pm-set-subtitle {margin:0 0 5px 4px}
-.settings-list {border:1px solid var(--line);background:var(--surface);border-radius:12px}
+.settings-list {border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-panel)}
 .settings-list > :first-child {border-top-left-radius:11px;border-top-right-radius:11px}
 .settings-list > :last-child {border-bottom-left-radius:11px;border-bottom-right-radius:11px}
 .settings-note {margin:6px 4px 0;font-size:var(--type-meta);line-height:1.5;color:var(--muted)}
@@ -252,7 +252,7 @@
   padding:2px 14px;
   border-bottom:0;
 }
-.settings-groups .pm-set-row:not(:last-child) {border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.settings-groups .pm-set-row:not(:last-child) {border-bottom:1px solid var(--divider)}
 .settings-groups .pm-set-row:first-child {border-radius:11px 11px 0 0}
 .settings-groups .pm-set-row:last-child {border-radius:0 0 11px 11px}
 .settings-groups .pm-set-row:only-child {border-radius:11px}

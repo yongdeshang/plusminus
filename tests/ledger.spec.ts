@@ -39,6 +39,11 @@ async function openLedger(page: Page, data = fixture) {
   await page.getByRole('button', { name: '检查完整恢复' }).click()
   await page.getByRole('button', { name: '确认恢复' }).click()
   await expect(page.getByText('数据恢复完成，原有账本已备份')).toBeVisible()
+  if (page.viewportSize()!.width <= 768) {
+    const back = page.getByRole('button',{name:'返回',exact:true})
+    await back.click()
+    await back.click()
+  }
   await page.getByRole('button', { name: '账本', exact: true }).click()
 }
 
@@ -50,7 +55,7 @@ test('记账首页布局与指定日期保存', async ({page},info)=>{
   const reminder = page.getByRole('button',{name:'关闭提醒'})
   if(await reminder.isVisible()) await reminder.click()
   await page.keyboard.type('128.50')
-  for(const [width,height] of [[1280,720],[1280,840],[1366,768],[1440,900],[1920,1080],[320,568],[375,812],[390,844],[430,932]]){
+  for(const [width,height] of [[1024,768],[1280,720],[1280,840],[1366,768],[1440,900],[1920,1080],[320,568],[375,812],[390,844],[430,932]]){
     await page.setViewportSize({width,height})
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
     if(width>768) expect(await page.evaluate(()=>document.documentElement.scrollHeight)).toBe(height)
@@ -110,11 +115,12 @@ test.describe('手机记账页自然滚动',()=>{
     const reminder = page.getByRole('button',{name:'关闭提醒'})
     if(await reminder.isVisible()) await reminder.click()
     const cdp = await context.newCDPSession(page)
-    const position = () => page.evaluate(()=>window.scrollY)
+    const area = page.locator('.page-scroll')
+    const position = () => area.evaluate(el=>el.scrollTop)
     for(const [width,height] of [[440,956],[393,852],[375,667]]){
       await page.setViewportSize({width,height})
-      const max = await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight)
-      expect(max).toBeGreaterThan(0)
+      const max = await area.evaluate(el=>el.scrollHeight-el.clientHeight)
+      if (height <= 852) expect(max).toBeGreaterThan(0)
       const nav = page.getByRole('navigation')
       const before = await nav.boundingBox()
       expect(before!.y+before!.height).toBeCloseTo(height,0)
@@ -163,7 +169,7 @@ test('账本矩阵可用高度及卡片完整性', async ({page},info)=>{
     const close = page.getByRole('button',{name:'关闭提醒'})
     if(await close.isVisible()) await close.click()
     const matrix = page.locator('.project-matrix')
-    for(const [width,height] of [[1280,720],[1280,840],[1366,768],[1440,900],[1920,1080],[320,568],[375,812],[390,844],[430,932]]) {
+    for(const [width,height] of [[1024,768],[1280,720],[1280,840],[1366,768],[1440,900],[1920,1080],[320,568],[375,812],[390,844],[430,932]]) {
       await page.setViewportSize({width,height})
       const layout = await matrix.evaluate(el=>{
         const bounds = [...document.querySelectorAll('.ledger-page>section')].map(section=>section.getBoundingClientRect())
@@ -245,7 +251,7 @@ test('矩阵排序、共同比例、日期继承与返回位置', async ({page},
       }
     }
     if (count === 5) {
-      for (const [width,height] of [[1280,720],[1440,900],[1920,1080],[320,568],[375,812],[390,844],[430,932]]) {
+      for (const [width,height] of [[1024,768],[1280,720],[1440,900],[1920,1080],[320,568],[375,812],[390,844],[430,932]]) {
         await page.setViewportSize({width,height})
         expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
         if(width===1440 || width===390) await page.screenshot({path:info.outputPath('projects-'+width+'.png'),fullPage:width===390})

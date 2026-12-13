@@ -6,7 +6,7 @@
 
 加减是一款本地优先的项目记账 PWA。选择项目、输入金额、点击加减即可入账。同一项目可以同时记录收入和支出，所有统计由流水实时计算。
 
-[在线体验](https://yongdeshang.github.io/plusminus/) · [源代码](https://github.com/yongdeshang/plusminus) · V1.0.0
+[在线体验](https://yongdeshang.github.io/plusminus/) · [源代码](https://github.com/yongdeshang/plusminus) · [V1.0.1](CHANGELOG.md)
 
 ## 设计理念
 
@@ -83,7 +83,7 @@ React、TypeScript、Vite、Lucide 与原生 IndexedDB。金额按整数分保�
 
 ## 发布与反馈
 
-[发布和迁移手册](docs/PUBLISHING.md) · [V1.0.0 发布说明](docs/RELEASE-v1.0.0.md) · [版本记录](CHANGELOG.md) · [后续规划](ROADMAP.md) · [验收记录](docs/VERIFICATION.md)
+[发布和迁移手册](docs/PUBLISHING.md) · [设计规范](docs/DESIGN_SYSTEM.md) · [版本记录](CHANGELOG.md) · [后续规划](ROADMAP.md) · [验收记录](docs/VERIFICATION.md)
 
 通过 [Issues](https://github.com/yongdeshang/plusminus/issues) 反馈时，请提供应用版本、浏览器版本和复现步骤。请勿上传真实账本或未经脱敏的截图。
 

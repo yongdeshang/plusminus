@@ -1,48 +1,17 @@
 .home .project-mobile {display:none}
 @media (max-width:768px) {
-  html:has(.app-shell[data-page="home"]):not(:has(dialog[open])) {
-    --home-nav-space:calc(64px + env(safe-area-inset-bottom, 0px));
-    overflow-y:auto;
-    scroll-padding-bottom:var(--home-nav-space);
-  }
-  body:has(.app-shell[data-page="home"]),#root:has(> .app-shell[data-page="home"]) {
-    height:auto;
-    overflow:visible;
-  }
-  .app-shell[data-page="home"] {
-    min-height:100dvh;
-    padding-bottom:var(--home-nav-space,calc(64px + env(safe-area-inset-bottom, 0px)));
-    overflow-x:clip;
-    overflow-y:visible;
-  }
-  .app-shell[data-page="home"] > .home {
-    flex:none;
-    height:auto;
-    overflow:visible;
-    touch-action:pan-x pan-y pinch-zoom;
-  }
   .home .calculator {
     overflow:clip;
   }
-  [data-page="home"] .masthead-inner {min-height:50px}
-  [data-page="home"] .local-indicator,.home .project-desktop,
-  .home .recent-list button:nth-child(n+4) {display:none}
-  [data-page="home"] .main-nav {
-    gap:0;padding-block:4px calc(4px + env(safe-area-inset-bottom));
-  }
-  [data-page="home"] .main-nav button {
-    flex:1;flex-direction:column;gap:2px;min-height:50px;font-size:12px;
-  }
-  .app-shell[data-page="home"] .main-nav button[aria-current="page"] {
-    background:transparent;color:color-mix(in srgb,var(--entry-accent),var(--ink) 35%);
-  }
-  [data-theme="dark"] .app-shell[data-page="home"] .main-nav button[aria-current="page"] {
-    color:color-mix(in srgb,var(--entry-accent),var(--ink) 65%);
-  }
+  .home .project-desktop, .home .recent-list button:nth-child(n+4) {display:none}
   .app-shell .home {padding-block:8px 16px}
-  .home .page-intro {margin-bottom:0}
-  .home .page-intro h1 {font-size:23px}
-  .home .workspace-grid {gap:14px}
+  .home {position:relative}
+  .home .page-intro {position:absolute;right:0;top:8px;margin:0}
+  .home .project-picker .side-heading {padding-right:120px;min-height:44px}
+  @media (max-width:359px) {
+    .home .project-actions .project-mobile {display:none}
+  }
+  .home .page-intro h1 {display:none}
   .home .project-mobile {display:inline-flex}
   .home .project-actions a {gap:0}
   .home .side-heading {margin-bottom:2px}
@@ -52,7 +21,7 @@
   .home .project-first button {min-height:44px;padding:0;color:var(--ink);font-weight:550}
   .home .project-picker {min-width:0}
   .home .project-picker .project-options {
-    flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:thin;scroll-padding-inline:4px;
+    flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none;scroll-padding-inline:4px;
   }
   .home .project-picker .project-options button {
     height:44px;max-width:90%;padding:0 12px;gap:6px;
@@ -60,8 +29,7 @@
   .home .project-options button span:not(.project-mark) {
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .home .calculator .calc-screen {padding:14px 16px 6px}
-  .home .calc-label h2 {font-size:16px}
+  .home .calculator .calc-screen {padding-block:14px 6px}
   .home .calculator .amount-display {align-items:center;min-height:54px;margin:4px 0 0}
   .home .amount-display:not(.amount-compact) .mobile-amount {font-size:clamp(40px,12vw,48px)}
   .home .amount-display>span {font-size:23px}
@@ -74,11 +42,11 @@
   .home .recent-list button {padding-block:9px}
 }
 @media (max-width:768px) and (max-height:720px) {
-  .app-shell .home {padding-top:2px}
-  .home .workspace-grid {gap:8px}
+  .app-shell .home {padding-top:4px}
+  .home .page-intro {top:4px}
   .home .calculator .calc-screen {padding-block:8px 2px}
   .home .calculator .amount-display {min-height:50px;margin:0}
-  .home .calc-keys {padding:10px}
+  .home .calc-keys {padding-block:10px}
   .home .key-grid {gap:6px}
   .home .operation-grid {margin-top:8px}
   .home .operation-grid button {height:48px}
